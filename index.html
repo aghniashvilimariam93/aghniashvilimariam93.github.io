@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>online restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Step Ordering</a>
+            <div class="ms-auto">
+                <a href="index.html" class="text-white me-3 text-decoration-none">Home</a>
+                <a href="cart.html" class="btn btn-danger btn-sm">
+                    Cart
+                    <img src="scooter-svgrepo-com.svg" alt="here should be scooter svg"
+                        style="width: 25px; height: auto; filter: invert(1);">
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="d-flex justify-content-center">Categories</h1>
+
+    <div class="py-2 mb-3">
+        <div id="category-btns" class="container1 d-flex justify-content-center gap-2">
+            <button class="button" onclick="loadAllDishes()">All</button>
+            <button class="button" onclick="filterCat(1, this)">Salads</button>
+            <button class="button" onclick="filterCat(2, this)">Soups</button>
+            <button class="button" onclick="filterCat(3, this)">Chicken-Dishes</button>
+            <button class="button" onclick="filterCat(4, this)">Beef-Dishes</button>
+            <button class="button" onclick="filterCat(5, this)">Seafood-Dishes</button>
+            <button class="button" onclick="filterCat(6, this)">Vegetable-Dishes</button>
+            <button class="button" onclick="filterCat(7, this)">Bits&Bites</button>
+            <button class="button" onclick="filterCat(8, this)">On-The-Side</button>
+        </div>
+        <hr>
+    </div>
+
+
+    <div class="main-container" style="overflow-x: hidden; min-width: 0;">
+        <div class="filter-sidebar p-3 border rounded">
+            <h5>Filter</h5>
+            <label for="spicinessRange">Spiciness: <span id="spiceinessVal">Not Chosen</span></label>
+            <br>
+            <input type="range" class="form-range" min="0" max="4" id="spiceInput" value="0">
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="nutsCheck">
+                <label class="form-check-label" for="nutsCheck">Nuts</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="vegCheck">
+                <label class="form-check-label" for="vegCheck">Vegeterian Only</label>
+            </div>
+
+            <button class="btn btn-danger w-100 mt-2" onclick="loadAllDishes()">RESET</button>
+            <br>
+            <button class="btn btn-danger w-100 mt-2" onclick="applyFilter()">APPLY FILTER</button>
+
+        </div>
+
+        <div class="flex-grow-1">
+            <div id="products-row" class="row gy-3"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
